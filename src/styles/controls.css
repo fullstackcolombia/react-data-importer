@@ -1,0 +1,139 @@
+/* Buttons, selects and messages. */
+.rdi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* A fieldset is as wide as its content unless told otherwise. */
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rdi-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.rdi-root p {
+  margin: 0;
+}
+
+.rdi-button,
+.rdi-root select,
+.rdi-editor {
+  min-height: 34px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--rdi-control-border);
+  border-radius: 6px;
+  background: var(--rdi-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.rdi-button {
+  cursor: pointer;
+}
+
+.rdi-button:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--rdi-hover);
+}
+
+.rdi-button:disabled,
+.rdi-button[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.rdi-primary,
+.rdi-primary:hover:not(:disabled, [aria-disabled='true']) {
+  border-color: var(--rdi-accent);
+  background: var(--rdi-accent);
+  color: var(--rdi-accent-fg);
+}
+
+.rdi-danger {
+  border-color: var(--rdi-danger);
+  color: var(--rdi-danger);
+}
+
+.rdi-root :focus-visible {
+  outline: 2px solid var(--rdi-accent);
+  outline-offset: 2px;
+}
+
+.rdi-actions,
+.rdi-options,
+.rdi-toolbar,
+.rdi-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rdi-actions {
+  justify-content: flex-end;
+}
+
+.rdi-options label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rdi-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rdi-cancel {
+  align-self: flex-start;
+}
+
+.rdi-muted {
+  color: var(--rdi-muted);
+}
+
+.rdi-alert,
+.rdi-warning {
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.rdi-alert {
+  background: var(--rdi-danger-bg);
+  color: var(--rdi-danger);
+}
+
+.rdi-warning {
+  background: var(--rdi-warning-bg);
+  color: var(--rdi-warning);
+}
+
+@media (pointer: coarse) {
+  .rdi-button,
+  .rdi-root select,
+  .rdi-check {
+    min-height: 44px;
+  }
+
+  .rdi-root input[type='checkbox'] {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rdi-root *,
+  .rdi-root *::before,
+  .rdi-root *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

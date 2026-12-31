@@ -1,0 +1,113 @@
+/* Upload, sheet and mapping steps. */
+.rdi-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  border: 2px dashed var(--rdi-control-border);
+  border-radius: var(--rdi-radius);
+  background: var(--rdi-surface);
+  text-align: center;
+}
+
+.rdi-drop-over {
+  border-color: var(--rdi-accent);
+  background: var(--rdi-hover);
+}
+
+.rdi-drop .rdi-actions {
+  justify-content: center;
+}
+
+.rdi-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rdi-progress progress {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--rdi-accent);
+}
+
+.rdi-scroll {
+  overflow: auto;
+  border: 1px solid var(--rdi-border);
+  border-radius: 6px;
+}
+
+.rdi-preview {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.rdi-preview th,
+.rdi-preview td {
+  max-width: 220px;
+  overflow: hidden;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rdi-border);
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.rdi-preview th {
+  color: var(--rdi-muted);
+  font-weight: normal;
+}
+
+.rdi-is-header td {
+  background: var(--rdi-hover);
+  font-weight: 600;
+}
+
+.rdi-fields,
+.rdi-samples {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rdi-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rdi-border);
+}
+
+.rdi-field select {
+  width: 100%;
+}
+
+.rdi-field label {
+  font-weight: 600;
+}
+
+.rdi-required {
+  margin-left: 8px;
+  color: var(--rdi-danger);
+  font-size: 12px;
+}
+
+.rdi-samples li {
+  overflow: hidden;
+  color: var(--rdi-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rdi-field .rdi-warning {
+  grid-column: 1 / -1;
+}
+
+@container rdi (max-width: 560px) {
+  .rdi-field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

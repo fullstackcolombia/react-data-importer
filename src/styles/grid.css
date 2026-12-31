@@ -1,0 +1,105 @@
+/* Review table. Row height and number of fields are set by the component. */
+.rdi-grid {
+  position: relative;
+  max-height: 440px;
+  overflow: auto;
+  border: 1px solid var(--rdi-border);
+  border-radius: 6px;
+}
+
+.rdi-row {
+  display: grid;
+  grid-template-columns: 48px 72px repeat(var(--rdi-fields), minmax(150px, 1fr));
+  /* Every row is as wide as the whole table, so the box scrolls sideways. */
+  min-width: calc(120px + var(--rdi-fields) * 150px);
+  height: var(--rdi-row-h);
+}
+
+.rdi-rows {
+  position: relative;
+  min-width: calc(120px + var(--rdi-fields) * 150px);
+  overflow: hidden;
+}
+
+.rdi-rows .rdi-row {
+  /* Scrolling repaints only the rows that change. */
+  contain: layout paint style;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.rdi-head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--rdi-surface);
+  font-weight: 600;
+}
+
+.rdi-row[aria-selected='true'] {
+  background: var(--rdi-hover);
+}
+
+.rdi-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 8px;
+  border-right: 1px solid var(--rdi-border);
+  border-bottom: 1px solid var(--rdi-border);
+}
+
+.rdi-root .rdi-cell:focus-visible {
+  outline-offset: -2px;
+}
+
+.rdi-hit {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+}
+
+.rdi-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rdi-cell[aria-invalid='true'] {
+  background: var(--rdi-danger-bg);
+  box-shadow: inset 0 0 0 1px var(--rdi-danger);
+}
+
+.rdi-mark {
+  display: inline-grid;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rdi-danger);
+  color: var(--rdi-bg);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rdi-root .rdi-editor {
+  width: 100%;
+  min-height: 0;
+  height: calc(var(--rdi-row-h) - 6px);
+  padding: 2px 6px;
+}
+
+.rdi-counts {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.rdi-cell-error:not(:empty) {
+  color: var(--rdi-danger);
+}

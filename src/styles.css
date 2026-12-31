@@ -1,0 +1,9 @@
+/*
+ * @fullstackcolombia/react-data-importer
+ * Override any --rdi-* variable on .rdi-root (or your own class) to restyle the importer.
+ * `:where` keeps specificity at zero so your rules win.
+ */
+@import './styles/theme.css';
+@import './styles/controls.css';
+@import './styles/steps.css';
+@import './styles/grid.css';

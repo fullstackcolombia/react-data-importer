@@ -1,0 +1,102 @@
+{
+  "name": "@fullstackcolombia/react-data-importer",
+  "version": "0.1.0",
+  "description": "Import Excel and CSV files in React: column mapping, validation and inline fixes. Zero dependencies.",
+  "keywords": [
+    "react",
+    "typescript",
+    "csv-import",
+    "excel-import",
+    "xlsx",
+    "spreadsheet",
+    "data-importer",
+    "column-mapping",
+    "csv-parser",
+    "file-upload",
+    "data-validation",
+    "nextjs"
+  ],
+  "author": "FullStack Colombia <info@fullstackcolombia.com>",
+  "license": "MIT",
+  "homepage": "https://fullstackcolombia.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fullstackcolombia/react-data-importer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fullstackcolombia/react-data-importer/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./server": {
+      "import": {
+        "types": "./dist/server.d.ts",
+        "default": "./dist/server.js"
+      },
+      "require": {
+        "types": "./dist/server.d.cts",
+        "default": "./dist/server.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:perf": "tsup perf/perf.ts --no-config --format esm --target node20 --out-dir node_modules/.perf && node node_modules/.perf/perf.js",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^29.1.1",
+    "next": "^16.5.3",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}
